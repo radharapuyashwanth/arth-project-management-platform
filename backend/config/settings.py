@@ -35,7 +35,14 @@ DATABASES = {"default": {
     "PASSWORD": os.getenv("MYSQL_PASSWORD", "change-me"),
     "HOST": os.getenv("MYSQL_HOST", "127.0.0.1"),
     "PORT": os.getenv("MYSQL_PORT", "3306"),
-    "OPTIONS": {"charset": "utf8mb4"},
+    "OPTIONS": {
+    "charset": "utf8mb4",
+    **(
+        {"ssl": {"ca": os.getenv("MYSQL_SSL_CA")}}
+        if os.getenv("MYSQL_SSL_CA")
+        else {}
+    ),
+},
     "CONN_MAX_AGE": 60,
 }}
 AUTH_USER_MODEL = "accounts.User"
